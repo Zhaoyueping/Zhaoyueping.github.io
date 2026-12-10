@@ -1,13 +1,33 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { aggregateCsv, appendCsvEntry, formatCsv, sampleCsv } from './csv.js'
 
 const numberFormat = new Intl.NumberFormat('ja-JP')
+const exampleEntry = ['2026-10-05', '訪問', '120']
+
+function ReportTable({ report, title, showEntries }) {
+  return (
+    <div className="table-wrap" role="region" aria-label={title + 'の表'} tabIndex={0}>
+      <table aria-label={title} className={showEntries ? 'entries-table' : undefined}>
+        <thead><tr>{report.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
+        <tbody>
+          {report.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((value, index) => <td key={report.headers[index]}>{typeof value === 'number' ? numberFormat.format(value) : value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 
 function CsvLab() {
   const [input, setInput] = useState(sampleCsv)
   const [grouping, setGrouping] = useState('both')
   const [view, setView] = useState('summary')
   const [entryError, setEntryError] = useState('')
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const previewDialog = useRef(null)
   const { result, error } = useMemo(() => {
     try {
       return { result: aggregateCsv(input, grouping) }
@@ -22,26 +42,36 @@ function CsvLab() {
     headers: result.headers,
     rows: result.groups.map(({ values, count, total }) => [...values, count, total]),
   })
+  const totals = result && <>{numberFormat.format(result.count)}件{!showEntries && ` → ${numberFormat.format(result.groups.length)}グループ`} <span>合計 {numberFormat.format(result.total)}点</span></>
 
   function updateInput(text) {
     setInput(text)
     setEntryError('')
   }
 
-  function addEntry(event) {
-    event.preventDefault()
-    const form = event.currentTarget
-    const data = new FormData(form)
-    const nextInput = appendCsvEntry(input, [data.get('date'), data.get('category'), data.get('points')])
+  function appendEntry(entry, nextView) {
+    const nextInput = appendCsvEntry(input, entry)
     try {
       aggregateCsv(nextInput, grouping)
     } catch (error) {
       setEntryError(error.message)
-      return
+      return false
     }
     updateInput(nextInput)
-    setView('entries')
-    form.reset()
+    setView(nextView)
+    return true
+  }
+
+  function addEntry(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    if (appendEntry([data.get('date'), data.get('category'), data.get('points')], 'entries')) form.reset()
+  }
+
+  function openPreview() {
+    previewDialog.current.showModal()
+    setPreviewOpen(true)
   }
 
   function download() {
@@ -58,7 +88,11 @@ function CsvLab() {
     <div className="lab-card">
       <div className="lab-input">
         <form className="entry-form" onSubmit={addEntry} onChange={() => setEntryError('')}>
-          <h3>データを追加</h3>
+          <div className="panel-heading">
+            <h3>データを追加</h3>
+            <button type="button" className="text-button" onClick={() => appendEntry(exampleEntry, 'summary')}>サンプルを1件追加</button>
+          </div>
+          <p className="entry-hint">訪問のサンプルを1件追加すると、集計の合計が120点増えます。</p>
           <div className="entry-fields">
             <label>日付<input name="date" type="date" min="0001-01-01" max="9999-12-31" required /></label>
             <label>区分<input name="category" type="text" maxLength={40} required /></label>
@@ -81,7 +115,7 @@ function CsvLab() {
           aria-describedby="csv-help"
           aria-invalid={Boolean(error)}
         />
-        <p id="csv-help" className="field-help">先頭行は「日付,区分,点数」。日付は YYYY-MM-DD 形式。</p>
+        <p id="csv-help" className="field-help">先頭行は「日付,区分,点数」。日付は YYYY-MM-DD 形式、点数は9桁以内の非負整数です。</p>
         <div className="group-control">
           <label htmlFor="grouping">集計単位</label>
           <select id="grouping" value={grouping} onChange={(event) => { setGrouping(event.target.value); setView('summary') }}>
@@ -96,7 +130,7 @@ function CsvLab() {
           <h3>{title}</h3>
           <div className="report-actions">
             <button type="button" className="text-button" onClick={download} disabled={!report}>CSVを保存 <span aria-hidden="true">↓</span></button>
-            <button type="button" className="text-button" onClick={() => window.print()} disabled={!report}>帳票を印刷</button>
+            <button type="button" className="text-button" aria-haspopup="dialog" aria-controls="report-preview" onClick={openPreview} disabled={!report}>帳票プレビュー</button>
           </div>
         </div>
         <div className="group-control report-view">
@@ -107,23 +141,28 @@ function CsvLab() {
           </select>
         </div>
         <p className={error ? 'result-status error' : 'result-status'} role="status">
-          {error || <>{numberFormat.format(result.count)}件{!showEntries && ` → ${numberFormat.format(result.groups.length)}グループ`} <span>合計 {numberFormat.format(result.total)}点</span></>}
+          {error || totals}
         </p>
         {report && (
-          <div className="table-wrap" role="region" aria-label={title + 'の表'} tabIndex={0}>
-            <table aria-label={title} className={showEntries ? 'entries-table' : undefined}>
-              <thead><tr>{report.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
-              <tbody>
-                {report.rows.map((row, rowIndex) => (
-                  <tr key={rowIndex}>
-                    {row.map((value, index) => <td key={report.headers[index]}>{typeof value === 'number' ? numberFormat.format(value) : value}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ReportTable report={report} title={title} showEntries={showEntries} />
         )}
       </div>
+      <dialog className="profile-dialog report-preview" id="report-preview" ref={previewDialog} aria-labelledby="report-preview-title" onClose={() => setPreviewOpen(false)}>
+        <form method="dialog" className="profile-close">
+          <button type="submit" aria-label="帳票プレビューを閉じる">×</button>
+        </form>
+        <h2 id="report-preview-title">帳票プレビュー</h2>
+        {previewOpen && report && (
+          <>
+            <div className="panel-heading">
+              <h3>{title}</h3>
+              <button type="button" className="text-button" onClick={() => window.print()}>印刷 / PDF保存</button>
+            </div>
+            <p className="result-status">{totals}</p>
+            <ReportTable report={report} title={title} showEntries={showEntries} />
+          </>
+        )}
+      </dialog>
     </div>
   )
 }

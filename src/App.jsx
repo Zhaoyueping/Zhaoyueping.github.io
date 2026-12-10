@@ -4,6 +4,12 @@ import './App.css'
 
 const profileUrl = 'https://github.com/Zhaoyueping'
 const sourceUrl = `${profileUrl}/Zhaoyueping.github.io`
+const contactEmail = 'zhaoyueping123@gmail.com'
+
+const queryExample = [
+  ['変更前 · 結合ビュー', 'service_record_view'],
+  ['変更後 · 単一テーブル', 'service_records'],
+]
 
 function PerformanceChart() {
   return (
@@ -45,6 +51,7 @@ function App() {
             <a href="#projects">改善事例</a>
             <a href="#lab">CSVデモ</a>
             <a href="#experience">開発経験</a>
+            <a href="#contact">お問い合わせ</a>
           </nav>
           <a className="github-link" href={profileUrl}>GitHub <span aria-hidden="true">↗</span></a>
         </div>
@@ -67,7 +74,7 @@ function App() {
             <div>
               <p className="eyebrow"><span className="status-dot" /> WEBエンジニア · 福岡</p>
               <h1 id="intro">趙 月平<span>業務システムの<br />開発・改善</span></h1>
-              <p className="hero-copy">介護・福祉向けのWebシステムで、入力画面の改修からデータ処理、CSV・帳票出力まで担当してきました。</p>
+              <p className="hero-copy">介護・福祉向けWebシステムで、<strong>基本設計から総合テストまで</strong>を担当。入力画面の改修、業務ロジックの実装、SQLの性能改善、CSV・帳票出力に携わってきました。</p>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">改善事例を見る <span aria-hidden="true">↓</span></a>
                 <a className="button secondary" href="#lab">CSVデモを試す <span aria-hidden="true">↘</span></a>
@@ -107,6 +114,20 @@ function App() {
                 <p>実務での変更を抽象化した図です。</p>
               </figure>
             </article>
+            <section className="query-example" aria-labelledby="query-example-title">
+              <h3 id="query-example-title">取得先を変えられた理由</h3>
+              <p>画面に必要な項目が一つのテーブルにそろっていたため、画面の表示に必要なデータをそこから直接取得できました。</p>
+              <p className="query-caption">実際の変更を架空のテーブル名・列名で表したSQL例です。</p>
+              <div className="query-code-grid">
+                {queryExample.map(([label, table]) => (
+                  <figure key={table}>
+                    <figcaption>{label}</figcaption>
+                    <pre><code>{`SELECT service_date, service_type\nFROM ${table}\nWHERE record_id = :record_id;`}</code></pre>
+                  </figure>
+                ))}
+              </div>
+              <p className="query-checks"><strong>この変更の確認ポイント</strong>{' '}取得項目と値、検索条件、表示されるレコードの件数が変更前後で一致すること。結合側の絞り込み条件が必要な場合は、その条件も維持します。</p>
+            </section>
           </section>
 
           <section id="lab" aria-labelledby="lab-title">
@@ -133,10 +154,14 @@ function App() {
         </div>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer" id="contact">
         <div className="shell footer-inner">
           <div><strong>趙 月平</strong><p>Yueping Zhao · Web Engineer</p></div>
-          <div><a href={sourceUrl}>サイトのソースコード <span aria-hidden="true">↗</span></a><a href="#top">ページ上部へ <span aria-hidden="true">↑</span></a></div>
+          <div className="footer-contact">
+            <strong>お問い合わせ</strong>
+            <a href={'mailto:' + contactEmail}>{contactEmail}</a>
+          </div>
+          <div><a href={profileUrl}>GitHub <span aria-hidden="true">↗</span></a><a href={sourceUrl}>サイトのソースコード <span aria-hidden="true">↗</span></a><a href="#top">ページ上部へ <span aria-hidden="true">↑</span></a></div>
         </div>
       </footer>
     </>
