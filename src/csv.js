@@ -1,15 +1,15 @@
-export const sampleCsv = [
-  '日付,区分,点数',
-  '2026-10-05,訪問,320',
-  '2026-10-05,通所,450',
-  '2026-10-05,訪問,280',
-  '2026-10-06,訪問,320',
-  '2026-10-06,通所,450',
-  '2026-10-07,通所,500',
-].join('\n')
-
 const columns = ['日付', '区分', '点数']
 const groupFields = { date: [0], category: [1], both: [0, 1] }
+
+export const sampleCsv = [
+  columns,
+  ['2026-10-05', '訪問', 320],
+  ['2026-10-05', '通所', 450],
+  ['2026-10-05', '訪問', 280],
+  ['2026-10-06', '訪問', 320],
+  ['2026-10-06', '通所', 450],
+  ['2026-10-07', '通所', 500],
+].map(quoteRow).join('\n')
 
 function readCsv(input) {
   const text = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
@@ -104,9 +104,13 @@ function quote(value) {
   return '"' + String(value).replaceAll('"', '""') + '"'
 }
 
+function quoteRow(row) {
+  return row.map(quote).join(',')
+}
+
 export function appendCsvEntry(input, entry) {
-  const base = input.trimEnd() || columns.join(',')
-  return base + '\n' + entry.map(quote).join(',')
+  const base = input.trimEnd() || quoteRow(columns)
+  return base + '\n' + quoteRow(entry)
 }
 
 export function formatCsv({ headers, rows }) {
