@@ -57,7 +57,7 @@ function App() {
         <span className="monogram" aria-hidden="true">YZ</span>
         <h2 id="profile-name">趙 月平</h2>
         <p className="profile-role">Yueping Zhao · Webエンジニア · 福岡</p>
-        <p className="profile-summary">PHPとSQLを中心に、介護・福祉向け業務システムの開発に携わってきました。基本設計から実装・総合テストまでを担当し、機能開発や性能改善に取り組んでいます。</p>
+        <p className="profile-summary">介護・福祉向け業務システムで、基本設計から実装・総合テストまでを担当。JavaScriptでの画面改修、PHPでのCSV・帳票出力、SQLでの性能改善に携わってきました。</p>
         <a href={profileUrl}>GitHubプロフィール <span aria-hidden="true">↗</span></a>
       </dialog>
 
@@ -66,8 +66,8 @@ function App() {
           <div className="shell hero-grid">
             <div>
               <p className="eyebrow"><span className="status-dot" /> WEBエンジニア · 福岡</p>
-              <h1 id="intro">趙 月平<span>業務システムの<br />バックエンド開発</span></h1>
-              <p className="hero-copy">PHPとSQLを中心に、介護・福祉向けシステムの機能開発と性能改善に携わってきました。</p>
+              <h1 id="intro">趙 月平<span>業務システムの<br />開発・改善</span></h1>
+              <p className="hero-copy">介護・福祉向けのWebシステムで、入力画面の改修からデータ処理、CSV・帳票出力まで担当してきました。</p>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">改善事例を見る <span aria-hidden="true">↓</span></a>
                 <a className="button secondary" href="#lab">CSVデモを試す <span aria-hidden="true">↘</span></a>
