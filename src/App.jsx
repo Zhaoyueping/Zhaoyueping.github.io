@@ -1,132 +1,128 @@
+import CsvLab from './CsvLab.jsx'
 import './App.css'
+
+const profileUrl = 'https://github.com/Zhaoyueping'
+const sourceUrl = `${profileUrl}/Zhaoyueping.github.io`
+
+function PerformanceChart() {
+  return (
+    <figure className="performance">
+      <figcaption><span className="figure-dot" />画面表示にかかる時間</figcaption>
+      <div className="metric">
+        <div><span>改善前</span><strong>10<small> 秒以上</small></strong></div>
+        <div className="track"><span className="bar bar-before" /></div>
+      </div>
+      <div className="metric">
+        <div><span>改善後</span><strong>2<small> 秒前後</small></strong></div>
+        <div className="track"><span className="bar bar-after" /></div>
+      </div>
+      <div className="axis" aria-hidden="true"><span>0秒</span><span>5秒</span><span>10秒</span></div>
+      <p>担当画面での計測値</p>
+    </figure>
+  )
+}
+
+const workAreas = [
+  ['機能開発', 'PHPでCSV・Excel出力や日ごとの加算処理を実装。複数の項目をキーにしたデータ集約にも携わりました。'],
+  ['調査・改修', 'SQLや既存処理を読み、性能低下や不具合の原因を調査。PHPでの修正に加え、JavaScriptで画面も改修しました。'],
+  ['設計・品質', '詳細設計書の作成・修正から総合テストまでを担当。設計書やコードのレビューにも参加しました。'],
+]
 
 function App() {
   return (
-    <div>
-      {/* ヘッダー */}
-      <header>
-        <h2>趙　月平</h2>
-
-        <nav>
-          <a href="#about">自己紹介</a>
-          <a href="#skills">スキル</a>
-          <a href="#experience">経験</a>
-          <a href="#projects">プロジェクト</a>
-          <a href="#contact">お問い合わせ</a>
-        </nav>
+    <>
+      <a className="skip-link" href="#main">本文へ移動</a>
+      <header className="site-header" id="top">
+        <div className="shell header-inner">
+          <a className="brand" href="#top"><span className="monogram">YZ</span>趙 月平</a>
+          <nav aria-label="メインナビゲーション">
+            <a href="#projects">改善事例</a>
+            <a href="#lab">CSVデモ</a>
+            <a href="#experience">開発経験</a>
+          </nav>
+          <a className="github-link" href={profileUrl}>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
-      {/* メインコンテンツ */}
-      <main>
-        {/* ヒーローセクション */}
-        <section>
-          <p>システムエンジニア</p>
-
-          <h1>
-            PHP / JavaScript / SQL
-          </h1>
-
-          <p>
-            日本でWebシステムの開発に携わっている
-            システムエンジニアです。
-          </p>
-
-          <button>プロジェクトを見る</button>
+      <main id="main">
+        <section className="hero" aria-labelledby="intro">
+          <div className="shell hero-grid">
+            <div>
+              <p className="eyebrow"><span className="status-dot" /> WEBエンジニア · 福岡</p>
+              <h1 id="intro">趙 月平<span>業務システムの<br />バックエンド開発</span></h1>
+              <p className="hero-copy">PHPとSQLを中心に、介護・福祉向けシステムの機能開発と性能改善に携わってきました。</p>
+              <div className="hero-actions">
+                <a className="button primary" href="#projects">改善事例を見る <span aria-hidden="true">↓</span></a>
+                <a className="button secondary" href="#lab">CSVデモを試す <span aria-hidden="true">↘</span></a>
+              </div>
+            </div>
+            <PerformanceChart />
+          </div>
         </section>
 
-        {/* 自己紹介 */}
-        <section id="about">
-          <h2>自己紹介</h2>
-
-          <p>
-            日本でシステムエンジニアとして、
-            Webシステムの開発に携わっています。
-          </p>
-
-          <p>
-            PHP、JavaScript、SQLを中心に、
-            詳細設計から総合テストまでの工程を経験しています。
-          </p>
+        <section className="stack" aria-label="主な技術">
+          <div className="shell stack-inner">
+            <span>主な技術</span>
+            <ul><li>PHP</li><li>SQL</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+          </div>
         </section>
 
-        {/* スキル */}
-        <section id="skills">
-          <h2>スキル</h2>
+        <div className="shell content">
+          <section id="projects" aria-labelledby="case-title">
+            <div className="section-heading">
+              <p className="overline">CASE STUDY</p>
+              <h2 id="case-title">SQLで画面表示を高速化</h2>
+              <p>介護・福祉向け業務システム「介舟ファミリー」での改善事例</p>
+            </div>
+            <article className="case-card">
+              <div className="case-story">
+                <h3>画面が使うデータだけを取得する</h3>
+                <dl>
+                  <dt>課題</dt><dd>対象画面の表示に10秒以上かかっていました。</dd>
+                  <dt>調査と改修</dt><dd>画面が参照するSQLと必要な項目を調査し、複数テーブルを結合するビューから、必要なデータを単一テーブルで取得する形に変更しました。</dd>
+                  <dt>結果</dt><dd>同じ画面で表示時間を再計測し、約2秒まで短縮できたことを確認しました。</dd>
+                </dl>
+              </div>
+              <figure className="query-diagram">
+                <figcaption>データ取得の流れ</figcaption>
+                <div className="query-row"><span>変更前</span><div>画面 <b aria-hidden="true">→</b> ビュー <b aria-hidden="true">→</b> 複数テーブル</div></div>
+                <div className="query-row query-after"><span>変更後</span><div>画面 <b aria-hidden="true">→</b> 単一テーブル</div></div>
+                <p>実務での変更を抽象化した図です。</p>
+              </figure>
+            </article>
+          </section>
 
-          <ul>
-            <li>PHP</li>
-            <li>JavaScript</li>
-            <li>SQL</li>
-            <li>HTML / CSS</li>
-          </ul>
-        </section>
+          <section id="lab" aria-labelledby="lab-title">
+            <div className="section-heading">
+              <p className="overline">INTERACTIVE DEMO</p>
+              <h2 id="lab-title">CSV集計ツール</h2>
+              <p>日付や区分でデータをまとめ、結果をCSVで出力できます。サンプルは架空データで、処理はブラウザ内で完結します。</p>
+            </div>
+            <CsvLab />
+          </section>
 
-        {/* 経験 */}
-        <section id="experience">
-          <h2>業務経験</h2>
-
-          <h3>システムエンジニア</h3>
-
-          <p>
-            Webシステムの開発プロジェクトに携わり、
-            詳細設計、実装、テスト、コードレビューなどを担当しました。
-          </p>
-
-          <p>
-            開発チームのメンバーとして、
-            設計書のレビューやコードレビューにも参加しました。
-          </p>
-        </section>
-
-        {/* プロジェクト */}
-        <section id="projects">
-          <h2>プロジェクト</h2>
-
-          <article>
-            <h3>介舟ファミリー</h3>
-
-            <p>
-              Webシステムの開発プロジェクトに参加し、
-              詳細設計から総合テストまでの工程を担当しました。
-            </p>
-
-            <p>
-              使用技術：PHP / JavaScript / SQL
-            </p>
-          </article>
-        </section>
-
-        {/* 強み */}
-        <section>
-          <h2>強み</h2>
-
-          <ul>
-            <li>バックエンド開発を中心としたWebシステム開発経験</li>
-            <li>詳細設計からテストまで一連の開発工程を経験</li>
-            <li>設計書・コードレビューの経験</li>
-            <li>PHP、JavaScript、SQLを使用した開発経験</li>
-          </ul>
-        </section>
-
-        {/* お問い合わせ */}
-        <section id="contact">
-          <h2>お問い合わせ</h2>
-
-          <p>
-            ご覧いただきありがとうございます。
-          </p>
-
-          <p>
-            お気軽にお問い合わせください。
-          </p>
-        </section>
+          <section id="experience" aria-labelledby="experience-title">
+            <div className="section-heading">
+              <p className="overline">EXPERIENCE</p>
+              <h2 id="experience-title">開発経験</h2>
+              <p>業務Webシステムの開発 · 2024年6月〜</p>
+            </div>
+            <div className="experience-grid">
+              {workAreas.map(([title, description]) => (
+                <article key={title}><h3>{title}</h3><p>{description}</p></article>
+              ))}
+            </div>
+          </section>
+        </div>
       </main>
 
-      {/* フッター */}
-      <footer>
-        <p>© 2026 Yueping Zhao</p>
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <div><strong>趙 月平</strong><p>Yueping Zhao · Web Engineer</p></div>
+          <div><a href={sourceUrl}>サイトのソースコード <span aria-hidden="true">↗</span></a><a href="#top">ページ上部へ <span aria-hidden="true">↑</span></a></div>
+        </div>
       </footer>
-    </div>
+    </>
   )
 }
 
