@@ -5,8 +5,19 @@
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .site-header a, .footer-inner a { text-decoration: none; }
 .site-header a:hover, .footer-inner a:hover { text-decoration: underline; }
-.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; font-weight: 750; white-space: nowrap; cursor: pointer; }
+.brand:hover { text-decoration: underline; text-underline-offset: .2em; }
 .monogram { display: grid; place-items: center; width: 35px; aspect-ratio: 1; border-radius: 9px; background: #d8e8ff; color: #153e83; font: bold 14px var(--mono); }
+.profile-dialog { width: min(440px, calc(100% - 32px)); padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); box-shadow: 0 18px 55px #08132850; }
+.profile-dialog::backdrop { background: #081328a6; }
+.profile-dialog .monogram { width: 46px; font-size: 1rem; margin-bottom: 12px; }
+.profile-dialog h2 { font-size: 1.5rem; }
+.profile-role { color: var(--muted); font-size: .85rem; }
+.profile-summary { margin-block: 13px; }
+.profile-dialog a { color: var(--blue); font-weight: 700; }
+.profile-close { position: absolute; right: 14px; top: 14px; }
+.profile-close button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 7px; background: #f4f7fb; color: inherit; font-size: 1.3rem; cursor: pointer; }
+.profile-close button:hover { background: #e4edfa; }
 .site-header nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); color: #cedaee; font-size: .86rem; }
 .github-link { font: 600 .86rem var(--mono); color: #dae7ff; white-space: nowrap; }
 .github-link span { color: #8fbaff; }

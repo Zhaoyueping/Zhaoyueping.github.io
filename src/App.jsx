@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import CsvLab from './CsvLab.jsx'
 import './App.css'
 
@@ -25,16 +26,20 @@ function PerformanceChart() {
 const workAreas = [
   ['機能開発', 'PHPでCSV・Excel出力や日ごとの加算処理を実装。複数の項目をキーにしたデータ集約にも携わりました。'],
   ['調査・改修', 'SQLや既存処理を読み、性能低下や不具合の原因を調査。PHPでの修正に加え、JavaScriptで画面も改修しました。'],
-  ['設計・品質', '詳細設計書の作成・修正から総合テストまでを担当。設計書やコードのレビューにも参加しました。'],
+  ['設計・品質', '基本設計から実装・総合テストまでを担当。設計書の作成・修正や、設計書・コードのレビューにも携わりました。'],
 ]
 
 function App() {
+  const profileDialog = useRef(null)
+
   return (
     <>
       <a className="skip-link" href="#main">本文へ移動</a>
       <header className="site-header" id="top">
         <div className="shell header-inner">
-          <a className="brand" href="#top"><span className="monogram">YZ</span>趙 月平</a>
+          <button className="brand" type="button" aria-haspopup="dialog" aria-controls="profile-dialog" onClick={() => profileDialog.current.showModal()}>
+            <span className="monogram" aria-hidden="true">YZ</span>趙 月平
+          </button>
           <nav aria-label="メインナビゲーション">
             <a href="#projects">改善事例</a>
             <a href="#lab">CSVデモ</a>
@@ -43,6 +48,17 @@ function App() {
           <a className="github-link" href={profileUrl}>GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </header>
+
+      <dialog className="profile-dialog" id="profile-dialog" ref={profileDialog} aria-labelledby="profile-name">
+        <form method="dialog" className="profile-close">
+          <button type="submit" aria-label="プロフィールを閉じる">×</button>
+        </form>
+        <span className="monogram" aria-hidden="true">YZ</span>
+        <h2 id="profile-name">趙 月平</h2>
+        <p className="profile-role">Yueping Zhao · Webエンジニア · 福岡</p>
+        <p className="profile-summary">PHPとSQLを中心に、介護・福祉向け業務システムの開発に携わってきました。基本設計から実装・総合テストまでを担当し、機能開発や性能改善に取り組んでいます。</p>
+        <a href={profileUrl}>GitHubプロフィール <span aria-hidden="true">↗</span></a>
+      </dialog>
 
       <main id="main">
         <section className="hero" aria-labelledby="intro">
@@ -63,7 +79,7 @@ function App() {
         <section className="stack" aria-label="主な技術">
           <div className="shell stack-inner">
             <span>主な技術</span>
-            <ul><li>PHP</li><li>SQL</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+            <ul><li>PHP</li><li>SQL</li><li>JavaScript</li></ul>
           </div>
         </section>
 
