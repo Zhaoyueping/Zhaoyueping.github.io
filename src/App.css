@@ -84,6 +84,15 @@
 .lab-card { display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; }
 .lab-input, .lab-result { min-width: 0; padding: clamp(17px, 2.8vw, 28px); }
 .lab-result { border-left: 1px solid var(--line); background: #f8fbff; }
+.entry-form { margin-bottom: 16px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.entry-form h3 { margin-bottom: 7px; font-size: .95rem; }
+.entry-fields { display: grid; grid-template-columns: 1.25fr 1fr .7fr auto; align-items: end; gap: 8px; }
+.entry-fields label { display: grid; gap: 3px; min-width: 0; font-size: .77rem; font-weight: 700; }
+.entry-fields input { width: 100%; min-width: 0; height: 34px; padding: 4px 6px; border: 1px solid #b9c9df; border-radius: 7px; background: #fff; color: #14243b; font: inherit; }
+.entry-fields button { min-height: 34px; }
+.entry-form .error { margin: 6px 0 0; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.group-control.report-view { margin: 0 0 10px; }
 .panel-heading { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: .95rem; font-weight: 750; }
 .panel-heading h3 { font-size: inherit; }
 .text-button { color: var(--blue); background: #edf4ff; border: 1px solid #d7e5fa; border-radius: 6px; padding: 5px 9px; font-size: .77rem; font-weight: 750; cursor: pointer; }
@@ -102,6 +111,7 @@ table { width: 100%; border-collapse: collapse; font-size: .83rem; text-align: l
 th, td { padding: 8px 9px; white-space: nowrap; }
 th { position: sticky; top: 0; background: #eaf1fa; color: #26456f; }
 th:nth-last-child(-n+2), td:nth-last-child(-n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.entries-table :is(th, td):nth-child(2) { text-align: left; }
 td { border-top: 1px solid #e6edf6; }
 
 .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -129,4 +139,23 @@ td { border-top: 1px solid #e6edf6; }
   .case-story dl { grid-template-columns: 1fr; gap: 4px; }
   .case-story dd + dt { margin-top: 7px; }
   .hero h1 span { font-size: 2rem; }
+}
+
+@media (max-width: 500px) {
+  .entry-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entry-fields input[type="date"] { font-size: .85rem; }
+}
+
+@media print {
+  @page { margin: 15mm; }
+  body { background: #fff; color: #000; }
+  .site-header, .site-footer, .skip-link, .hero, .stack, .content > :not(#lab),
+  #lab .section-heading, .lab-input, .report-actions, .report-view { display: none; }
+  .content, .lab-card, .lab-result { display: block; width: auto; margin: 0; padding: 0; border: 0; background: #fff; overflow: visible; }
+  .panel-heading h3 { font-size: 18pt; }
+  .result-status { color: #000; }
+  .table-wrap { max-height: none; overflow: visible; border-radius: 0; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { position: static; border: 1px solid #999; background: #fff; color: #000; white-space: normal; overflow-wrap: anywhere; }
 }

@@ -94,17 +94,25 @@ export function aggregateCsv(input, grouping) {
   return {
     headers: [...fields.map((field) => columns[field]), '件数', '合計点数'],
     groups: [...groups.values()].sort((first, second) => first.key.localeCompare(second.key, 'ja')),
+    entries: { headers: columns, rows },
     count: rows.length,
     total,
   }
 }
 
-export function formatCsv(result) {
-  const quote = (value) => {
+function quote(value) {
+  return '"' + String(value).replaceAll('"', '""') + '"'
+}
+
+export function appendCsvEntry(input, entry) {
+  const base = input.trimEnd() || columns.join(',')
+  return base + '\n' + entry.map(quote).join(',')
+}
+
+export function formatCsv({ headers, rows }) {
+  const escapeCell = (value) => {
     const text = String(value)
-    const safeText = /^[=+\-@\t\r\n＝＋－＠]/u.test(text) ? "'" + text : text
-    return '"' + safeText.replaceAll('"', '""') + '"'
+    return quote(/^[=+\-@\t\r\n＝＋－＠]/u.test(text) ? "'" + text : text)
   }
-  const rows = result.groups.map(({ values, count, total }) => [...values, count, total])
-  return '\uFEFF' + [result.headers, ...rows].map((row) => row.map(quote).join(',')).join('\r\n')
+  return '\uFEFF' + [headers, ...rows].map((row) => row.map(escapeCell).join(',')).join('\r\n')
 }

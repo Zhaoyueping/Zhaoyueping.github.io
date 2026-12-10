@@ -27,6 +27,7 @@ const workAreas = [
   ['機能開発', 'PHPでCSV・Excel出力や日ごとの加算処理を実装。複数の項目をキーにしたデータ集約にも携わりました。'],
   ['調査・改修', 'SQLや既存処理を読み、性能低下や不具合の原因を調査。PHPでの修正に加え、JavaScriptで画面も改修しました。'],
   ['設計・品質', '基本設計から実装・総合テストまでを担当。設計書の作成・修正や、設計書・コードのレビューにも携わりました。'],
+  ['CSV・帳票出力', '画面で入力された情報を、CSVファイルや帳票として出力する機能を実装しました。'],
 ]
 
 function App() {
@@ -111,8 +112,8 @@ function App() {
           <section id="lab" aria-labelledby="lab-title">
             <div className="section-heading">
               <p className="overline">INTERACTIVE DEMO</p>
-              <h2 id="lab-title">CSV集計ツール</h2>
-              <p>日付や区分でデータをまとめ、結果をCSVで出力できます。サンプルは架空データで、処理はブラウザ内で完結します。</p>
+              <h2 id="lab-title">CSV・帳票出力デモ</h2>
+              <p>画面からデータを追加し、入力明細や集計結果をCSVや印刷用の帳票に出力できます。サンプルは架空データで、処理はブラウザ内で完結します。</p>
             </div>
             <CsvLab />
           </section>
