@@ -64,7 +64,7 @@ function App() {
         <span className="monogram" aria-hidden="true">YZ</span>
         <h2 id="profile-name">趙 月平</h2>
         <p className="profile-role">Yueping Zhao · Webエンジニア · 福岡</p>
-        <p className="profile-summary">介護・福祉向け業務システムで、基本設計から実装・総合テストまでを担当。JavaScriptでの画面改修、PHPでのCSV・帳票出力、SQLでの性能改善に携わってきました。</p>
+        <p className="profile-summary">介護・福祉向け業務システムで、基本設計から実装・総合テストまでを担当。JavaScriptでの画面改修、PHPでのCSV・帳票出力、システムの性能改善に携わってきました。</p>
         <a href={profileUrl}>GitHubプロフィール <span aria-hidden="true">↗</span></a>
       </dialog>
 
@@ -74,7 +74,7 @@ function App() {
             <div>
               <p className="eyebrow"><span className="status-dot" /> WEBエンジニア · 福岡</p>
               <h1 id="intro">趙 月平<span>業務システムの<br />開発・改善</span></h1>
-              <p className="hero-copy">介護・福祉向けWebシステムで、<strong>基本設計から総合テストまで</strong>を担当。入力画面の改修、業務ロジックの実装、SQLの性能改善、CSV・帳票出力に携わってきました。</p>
+              <p className="hero-copy">介護・福祉向けWebシステムで、<strong>基本設計から総合テストまで</strong>を担当。入力画面の改修、業務ロジックの実装、システムの性能改善、CSV・帳票出力に携わってきました。</p>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">改善事例を見る <span aria-hidden="true">↓</span></a>
                 <a className="button secondary" href="#lab">CSVデモを試す <span aria-hidden="true">↘</span></a>
@@ -95,15 +95,15 @@ function App() {
           <section id="projects" aria-labelledby="case-title">
             <div className="section-heading">
               <p className="overline">CASE STUDY</p>
-              <h2 id="case-title">SQLで画面表示を高速化</h2>
+              <h2 id="case-title">画面の表示時間を短縮</h2>
               <p>介護・福祉向け業務システム「介舟ファミリー」での改善事例</p>
             </div>
             <article className="case-card">
               <div className="case-story">
                 <h3>画面が使うデータだけを取得する</h3>
                 <dl>
-                  <dt>課題</dt><dd>対象画面の表示に10秒以上かかっていました。</dd>
-                  <dt>調査と改修</dt><dd>画面が参照するSQLと必要な項目を調査し、複数テーブルを結合するビューから、必要なデータを単一テーブルで取得する形に変更しました。</dd>
+                  <dt>課題</dt><dd>対象画面の表示に10秒以上かかっており、表示時間の短縮が課題でした。</dd>
+                  <dt>調査と改修</dt><dd>表示が遅い原因を調べるため、画面で使うデータの取得処理と参照項目を確認しました。必要な項目を一つのテーブルから取得できると判断し、複数テーブルを結合するビューを参照していたSQLを、単一テーブルを参照する形に変更しました。</dd>
                   <dt>結果</dt><dd>同じ画面で表示時間を再計測し、約2秒まで短縮できたことを確認しました。</dd>
                 </dl>
               </div>
